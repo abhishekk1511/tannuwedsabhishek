@@ -93,10 +93,6 @@ a{color:inherit}
 .wmedia{position:relative;width:min(100%,calc((100svh - 420px)*16/9));aspect-ratio:16/9;flex:none;overflow:hidden;border-radius:0 0 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 @media(min-width:701px){.wmedia{border-radius:18px}}
 .wmedia{container-type:inline-size}
-.wsign{position:absolute;top:.6cqw;left:50%;transform:translateX(-50%) translateY(-8px);width:58cqw;padding:1.4cqw 3cqw 1.6cqw;text-align:center;border-radius:2cqw;background:linear-gradient(180deg,#fff4d6,#f0d79c 55%,#e2bd72);border:.5cqw solid #b8862f;box-shadow:0 1cqw 4cqw rgba(0,0,0,.45),inset 0 0 0 .4cqw rgba(255,255,255,.5);color:#6a1826;opacity:0;transition:opacity .8s,transform .8s;pointer-events:none}
-.wsign.on{opacity:1;transform:translateX(-50%)}
-.wsign small{display:block;font:600 2.6cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.03em;text-transform:uppercase}
-.wsign b{display:block;font:600 6cqw/1.05 "Cormorant Garamond",serif;color:#7a1c2a}
 .hero{padding:18px 20px 70px;text-align:center}
 .hero .script{font-size:clamp(26px,4.5vh,36px);color:var(--gold2)}
 .hero h1{font-size:clamp(46px,9vh,84px);color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.6);margin:2px 0 4px}
@@ -120,7 +116,7 @@ a{color:inherit}
 </style>
 <section class="scene" id="welcome">
   <div class="stage">
-    <div class="wmedia"><img src="welcome.jpg" alt=""><video id="wvid" src="welcome.mp4" poster="welcome.jpg" muted loop playsinline preload="auto" autoplay></video><div class="wsign" id="wsign" aria-hidden="true"><small>Welcome to the wedding celebrations of</small><b>Tannu &amp; Abhishek</b></div></div>
+    <div class="wmedia"><img src="welcome.jpg" alt=""><video id="wvid" src="welcome.mp4" poster="welcome.jpg" muted loop playsinline preload="auto" autoplay></video></div>
     <div class="hero">
       <div class="script">With the Ganga as our witness</div>
       <h1>Tannu <span class="amp">&</span> Abhishek</h1>
@@ -405,8 +401,6 @@ a{color:inherit}
 
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   if (!location.hash) window.scrollTo(0, 0);
-  const wv = document.getElementById('wvid'), ws = document.getElementById('wsign');
-  wv.addEventListener('timeupdate', () => ws.classList.toggle('on', wv.currentTime > 2.4));
   let soundOn = false, current = null;
   const vids = [...document.querySelectorAll('video')];
   const btn = document.getElementById('snd');
