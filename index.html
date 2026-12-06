@@ -433,7 +433,7 @@ a{color:inherit}
   // Sound plan: videos stay muted; their sound plays through Web Audio (so iPhones never stop the song).
   // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
   // every video's own sound sits very low underneath it.
-  const WELCOME_VOL = 0.9, LOW_VOL = 0.025;
+  const WELCOME_VOL = 0.9, LOW_VOL = 0.035;
   let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
   const wvid = document.getElementById('wvid');
@@ -473,7 +473,17 @@ a{color:inherit}
     if (soundOn) { bgm.volume = 1; const p = bgm.play(); if (p) p.catch(() => {}); }
   };
   document.addEventListener('datereveal', startSong);
-  const start = v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); };
+  const tries = new WeakMap();
+  const start = v => {
+    v.muted = true; v.playsInline = true;
+    const last = tries.get(v) || 0, now = Date.now();
+    if (v.readyState < 2 && v.networkState !== 2 && now - last > 4000) { tries.set(v, now); try { v.load(); } catch (_) {} }
+    const p = v.play(); if (p) p.catch(() => {});
+  };
+  const preloadNext = v => { const i = vids.indexOf(v); for (const n of [vids[i + 1], vids[i + 2]]) if (n && n.preload !== 'auto') { n.preload = 'auto'; try { n.load(); } catch (_) {} } };
+  // A swipe or tap counts as a user gesture: use it to restart a video the phone refused to autoplay
+  const nudge = () => { if (current && current.paused && !current.ended) start(current); };
+  addEventListener('touchend', nudge, { passive: true }); addEventListener('pointerup', nudge);
   const pick = () => {
     const mid = innerHeight / 2; let best = null, bestD = Infinity;
     for (const v of vids) {
@@ -485,7 +495,7 @@ a{color:inherit}
     if (best !== current) {
       for (const v of vids) if (v !== best) v.pause();
       if (best && best.ended) best.currentTime = 0;
-      current = best; stopSfx();
+      current = best; stopSfx(); if (best) preloadNext(best);
       if (best && best !== wvid && document.getElementById('gate').classList.contains('gone')) startSong();
     }
     if (best && best.paused && !best.ended) start(best);
@@ -503,11 +513,12 @@ a{color:inherit}
   // Inside the tap: wake up audio so phones allow the song to start later without another tap
   const unlock = () => {
     setupAudio();
+    for (const v of vids) { v.muted = true; const p = v.play(); if (p) p.then(() => { if (v !== current) v.pause(); }).catch(() => {}); }
     if (!songOn) { bgm.muted = true; const p = bgm.play(); if (p) p.then(() => { if (!songOn) { bgm.pause(); bgm.currentTime = 0; } bgm.muted = false; }).catch(() => { bgm.muted = false; }); }
   };
   const openInvite = withSound => {
     soundOn = withSound; setBtn();
-    if (withSound) unlock();
+    if (withSound) unlock(); else for (const v of vids) { const p = v.play(); if (p) p.then(() => { if (v !== current) v.pause(); }).catch(() => {}); }
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('gate').classList.add('gone');
     current = null; pick(); setLevel(0.3);
