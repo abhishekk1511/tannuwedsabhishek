@@ -450,7 +450,7 @@ a{color:inherit}
   pick();
 
   // RSVP: the form builds a link to the family's Google Sheet script; tapping Send opens it and saves the row
-  const ENDPOINT = ''; // paste the Google Apps Script Web app URL between the quotes
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzfJL-lczRRkmnMXIr28gVuomGcCKaVpwRX1Gmx5Kp6ur3m6bIPT-GAcF5WS_zYJQsXKQ/exec'; // paste the Google Apps Script Web app URL between the quotes
   const rf = document.getElementById('rf'), send = document.getElementById('r-send'), err = document.getElementById('r-err'), more = document.getElementById('more');
   const val = n => { const el = rf.elements[n]; return el && el.value ? el.value.trim() : ''; };
   const radio = n => (rf.querySelector('input[name="'+n+'"]:checked') || {}).value || '';
