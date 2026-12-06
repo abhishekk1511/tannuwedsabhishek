@@ -23,7 +23,8 @@
    LAYOUT: one scene per screen; on wide screens the portrait scene sits centred over its own blurred glow. */
 :root{color-scheme:dark;--bg:#1d0a0e;--ink:#fbf3e4;--gold:#e2bd72;--gold2:#f6dca0;--maroon:#5a1420;--soft:rgba(251,243,228,.78)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity}
+html{scroll-snap-type:y mandatory}
+.scene,.day,#rsvp,#end,#welcome{scroll-snap-stop:always}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 .hi{font-family:"Tiro Devanagari Hindi",serif}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
@@ -104,7 +105,9 @@ a{color:inherit}
 .count{transition:opacity .8s,transform .8s}
 .count{max-height:120px}
 .count.hide{opacity:0;transform:translateY(8px);pointer-events:none;max-height:0;margin-top:0;overflow:hidden}
-.cue{margin-top:14px;font-size:13px;color:var(--soft);animation:bob 2s ease-in-out infinite}
+.cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 20px;border-radius:999px;background:linear-gradient(180deg,#f6dca0,#e2bd72);color:#3a0f17;font-weight:600;font-size:15px;letter-spacing:.02em;box-shadow:0 0 0 0 rgba(246,220,160,.6);animation:bob 1.6s ease-in-out infinite,ring 2.2s ease-out infinite;cursor:pointer;border:0}
+.cue .ar{display:inline-block;font-size:18px;line-height:1}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(246,220,160,.55)}100%{box-shadow:0 0 0 14px rgba(246,220,160,0)}}
 @keyframes bob{50%{transform:translateY(5px)}}
 </style>
 <section class="scene" id="welcome">
@@ -121,7 +124,7 @@ a{color:inherit}
       <div class="count hide" id="count" aria-label="Countdown to the wedding">
         <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>minutes</span></div><div><b id="cd-s">–</b><span>seconds</span></div>
       </div>
-      <div class="cue">Scroll to begin ↓</div>
+      <button type="button" class="cue" id="cue"><span id="cue-t">Swipe up to begin</span> <span class="ar">↑</span></button>
     </div>
   </div>
 </section>
@@ -168,7 +171,7 @@ a{color:inherit}
 
 <!-- DAY DIVIDER -->
 <style>
-.day{min-height:46svh;display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
+.day{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
 .day .n{font:600 clamp(64px,14vw,110px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .day h3{font-size:30px;margin-top:4px}
 .day p{margin:6px 0 0;color:var(--soft)}
@@ -421,10 +424,25 @@ a{color:inherit}
 
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   if (!location.hash) window.scrollTo(0, 0);
+  const cue = document.getElementById('cue');
+  if (!matchMedia('(pointer:coarse)').matches) { document.getElementById('cue-t').textContent = 'Scroll to begin'; cue.querySelector('.ar').textContent = '↓'; }
+  cue.addEventListener('click', () => { const n = document.getElementById('welcome').nextElementSibling; (n.matches('section') ? n : document.getElementById('invite')).scrollIntoView({ behavior: 'smooth' }); });
   let soundOn = false, current = null;
+  const VIDEO_VOL = 0.2;   // video sounds play softly under the song
   const vids = [...document.querySelectorAll('video')];
+  const bgm = new Audio('song.mp3'); bgm.loop = true; bgm.preload = 'auto';
   const btn = document.getElementById('snd');
   const setBtn = () => { btn.textContent = soundOn ? '🔊' : '🔇'; btn.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on'); };
+  // Web Audio lets us lower the video volume on iPhones too (they ignore video.volume)
+  let ctx = null;
+  const setupAudio = () => {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return; }
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      for (const v of vids) { const g = ctx.createGain(); g.gain.value = VIDEO_VOL; ctx.createMediaElementSource(v).connect(g).connect(ctx.destination); }
+    } catch (_) { ctx = null; vids.forEach(v => { try { v.volume = VIDEO_VOL; } catch (_) {} }); }
+  };
+  const playSong = () => { if (soundOn) { const p = bgm.play(); if (p) p.catch(() => {}); } else bgm.pause(); };
   const start = v => {
     v.muted = !soundOn;
     const p = v.play();
@@ -445,13 +463,16 @@ a{color:inherit}
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) vids.forEach(v => v.pause()); else schedule(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { vids.forEach(v => v.pause()); bgm.pause(); }
+    else { schedule(); playSong(); }
+  });
   setInterval(pick, 1500);
   // Inside a user tap, touch every video once so phones allow sound later
-  const unlock = () => { for (const v of vids) { v.muted = false; const p = v.play(); if (p) p.catch(() => {}); if (v !== current) v.pause(); } };
+  const unlock = () => { setupAudio(); for (const v of vids) { v.muted = false; const p = v.play(); if (p) p.catch(() => {}); if (v !== current) v.pause(); } };
   const openInvite = withSound => {
     soundOn = withSound; setBtn();
-    if (withSound) unlock();
+    if (withSound) { unlock(); playSong(); }
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('gate').classList.add('gone');
     current = null; pick();
@@ -461,6 +482,7 @@ a{color:inherit}
   btn.addEventListener('click', () => {
     soundOn = !soundOn; setBtn();
     if (soundOn) unlock();
+    playSong();
     for (const v of vids) v.muted = !(soundOn && v === current);
     if (current) start(current);
   });
