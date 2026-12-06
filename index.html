@@ -7,7 +7,7 @@
 <meta name="description" content="You are invited to the wedding celebrations of Tannu & Abhishek · 10 February 2027 · Rishikesh">
 <meta property="og:title" content="Tannu & Abhishek · Wedding Invitation">
 <meta property="og:description" content="Haldi · Mehndi · Sangeet · Jaimala · Phere · Hotel Pacific Inn, Rishikesh. Tap to open your invitation 💛">
-<meta property="og:image" content="https://tannuwedsabhishek.com/share.jpg">
+<meta property="og:image" content="https://tannuwedsabhishek.com/share-v2.jpg">
 <meta property="og:url" content="https://tannuwedsabhishek.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -284,15 +284,15 @@ a{color:inherit}
       </div></div>
     <div class="more" id="more" hidden>
       <div>
-        <div><label for="r-guests">Number of guests, including you<span class="hi">कुल लोग</span></label><input id="r-guests" name="guests" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+        <div><label for="r-guests">Number of guests, including you<span class="hi">कुल लोग</span></label><input id="r-guests" name="guests" type="number" min="1" max="20" inputmode="numeric"></div>
       </div>
       <div><span class="lg">Events you'll attend<span class="hi">कौन-से कार्यक्रम</span></span>
         <div class="pills" id="r-events">
-          <label><input type="checkbox" value="Haldi" checked><span>Haldi</span></label>
-          <label><input type="checkbox" value="Mehndi" checked><span>Mehndi</span></label>
-          <label><input type="checkbox" value="Sangeet" checked><span>Sangeet</span></label>
-          <label><input type="checkbox" value="Jaimala" checked><span>Jaimala</span></label>
-          <label><input type="checkbox" value="Phere" checked><span>Phere</span></label>
+          <label><input type="checkbox" value="Haldi"><span>Haldi</span></label>
+          <label><input type="checkbox" value="Mehndi"><span>Mehndi</span></label>
+          <label><input type="checkbox" value="Sangeet"><span>Sangeet</span></label>
+          <label><input type="checkbox" value="Jaimala"><span>Jaimala</span></label>
+          <label><input type="checkbox" value="Phere"><span>Phere</span></label>
           <label><input type="checkbox" value="Reception (Ranchi)"><span>Reception, Ranchi</span></label>
         </div></div>
       <div class="row">
@@ -302,7 +302,7 @@ a{color:inherit}
           <select id="r-at" name="at"><option value="">Choose…</option><option>Yog Nagari Rishikesh station</option><option>Haridwar station</option><option>Dehradun airport (Jolly Grant)</option><option>Rishikesh bus stand</option><option>Directly at the hotel</option></select></div>
       </div>
       <div class="row">
-        <div><label for="r-adate">Arrival date<span class="hi">आगमन तिथि</span></label><input id="r-adate" name="adate" type="date" min="2027-02-05" max="2027-02-14" value="2027-02-09"></div>
+        <div><label for="r-adate">Arrival date<span class="hi">आगमन तिथि</span></label><input id="r-adate" name="adate" type="date" min="2027-02-05" max="2027-02-14"></div>
         <div><label for="r-atime">Arrival time<span class="hi">समय</span></label><input id="r-atime" name="atime" type="time"></div>
       </div>
       <div>
@@ -343,6 +343,23 @@ a{color:inherit}
   <div class="sign">With love, the Singh &amp; Prasad families<small>सिंह एवं प्रसाद परिवार</small></div>
 </div></section>
 
+<div id="thanks" role="dialog" aria-modal="true" aria-labelledby="th-t" hidden><div class="tbox">
+  <div class="tic">✓</div>
+  <h3 id="th-t">Thank you!</h3>
+  <p id="th-m"></p>
+  <p class="hi" style="color:var(--gold2)">धन्यवाद · आपका जवाब मिल गया</p>
+  <button type="button" id="th-ok">Close</button>
+</div></div>
+<style>
+#thanks{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(10,3,5,.72);backdrop-filter:blur(4px)}
+#thanks[hidden]{display:none}
+.tbox{max-width:360px;width:100%;padding:28px 22px;text-align:center;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#5a1420,#1d0a0e 75%);border:1px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .35s ease-out}
+.tic{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a0d12;font-size:34px;font-weight:600}
+.tbox h3{font:600 34px/1.1 "Cormorant Garamond",serif;color:var(--gold2)}
+.tbox p{margin:10px 0 0}
+.tbox button{margin-top:20px;min-height:48px;padding:10px 32px;border:0;border-radius:999px;background:var(--gold);color:#2a0d12;font:500 16px Jost,sans-serif;cursor:pointer}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+</style>
 <!-- SOUND BUTTON -->
 <style>
 #snd{position:fixed;right:14px;bottom:14px;z-index:10;width:48px;height:48px;border-radius:50%;border:1px solid rgba(226,189,114,.7);background:rgba(29,10,14,.75);color:var(--gold2);font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
@@ -479,6 +496,12 @@ a{color:inherit}
       document.getElementById('r-note').textContent = 'Your reply goes straight to the family.';
     }
   };
+  const showThanks = d => {
+    document.getElementById('th-m').textContent = 'Your RSVP has been received, ' + d.name + '. ' + (d.attending === 'No' ? 'We will miss you, and thank you for your blessings.' : 'We can\'t wait to celebrate with you!');
+    const t = document.getElementById('thanks'); t.hidden = false; document.getElementById('th-ok').focus();
+    rf.reset(); rf.querySelectorAll('.bad').forEach(x => x.classList.remove('bad')); err.textContent = ''; refresh();
+  };
+  document.getElementById('th-ok').addEventListener('click', () => { document.getElementById('thanks').hidden = true; });
   rf.addEventListener('input', refresh); rf.addEventListener('change', refresh);
   rf.addEventListener('submit', e => e.preventDefault());
   send.addEventListener('click', async e => {
@@ -494,10 +517,8 @@ a{color:inherit}
     try {
       await fetch(ENDPOINT + '?' + new URLSearchParams(d).toString(), { mode: 'no-cors' });
       try { localStorage.setItem('rsvp-sent', '1'); } catch (_) {}
-      const ok = document.getElementById('already');
-      ok.textContent = 'Thank you, ' + d.name + '! 🙏 Your RSVP has been received. ' + (d.attending === 'No' ? 'We will miss you.' : 'See you in Rishikesh!');
-      ok.hidden = false; ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      send.textContent = 'Sent ✓ · Send again if anything changes';
+      send.textContent = 'Send RSVP · भेजें';
+      showThanks(d);
     } catch (_) {
       err.textContent = 'Could not send. Please check your internet and try again.';
       send.textContent = 'Send RSVP · भेजें';
