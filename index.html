@@ -23,8 +23,11 @@
    LAYOUT: one scene per screen; on wide screens the portrait scene sits centred over its own blurred glow. */
 :root{color-scheme:dark;--bg:#1d0a0e;--ink:#fbf3e4;--gold:#e2bd72;--gold2:#f6dca0;--maroon:#5a1420;--soft:rgba(251,243,228,.78)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y mandatory}
-.scene,.day,#rsvp,#end,#welcome{scroll-snap-stop:always}
+html,body{height:100%;overflow:hidden}
+#deck{height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.scene,.day,#welcome,#end{scroll-snap-stop:always}
+#rsvp{scroll-snap-align:start}
+@media(max-width:700px){.glow{display:none}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
 .hi{font-family:"Tiro Devanagari Hindi",serif}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
@@ -36,7 +39,7 @@ a{color:inherit}
 <body>
 
 <style>
-.scene{position:relative;height:100vh;height:var(--apph,100dvh);min-height:560px;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center;background:#120609}
+.scene{position:relative;height:100%;min-height:560px;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center;background:#120609}
 .glow{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.1)}
 .stage{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.6)}
 @media(max-width:700px){.stage{width:100%;aspect-ratio:auto}}
@@ -87,6 +90,7 @@ a{color:inherit}
   <button class="q" id="quiet" type="button">Open without sound</button>
 </div></div>
 
+<main id="deck">
 <!-- WELCOME -->
 <style>
 #welcome .shade{background:linear-gradient(0deg,rgba(29,10,14,.92) 0%,rgba(29,10,14,.6) 18%,rgba(29,10,14,0) 34%)}
@@ -171,7 +175,7 @@ a{color:inherit}
 
 <!-- DAY DIVIDER -->
 <style>
-.day{min-height:100vh;min-height:var(--apph,100dvh);display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
+.day{height:100%;min-height:0;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
 .day .n{font:600 clamp(64px,14vw,110px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .day h3{font-size:30px;margin-top:4px}
 .day p{margin:6px 0 0;color:var(--soft)}
@@ -324,7 +328,7 @@ a{color:inherit}
 
 <!-- CLOSING -->
 <style>
-#end{min-height:100vh;min-height:var(--apph,100dvh);display:grid;place-items:center;text-align:center;padding:60px 22px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 30%,#5a1420 0%,var(--bg) 70%)}
+#end{min-height:100%;box-sizing:border-box;display:grid;place-items:center;text-align:center;padding:60px 22px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 30%,#5a1420 0%,var(--bg) 70%)}
 #end .script{font-size:clamp(40px,8vw,60px);color:var(--gold2);line-height:1.1}
 #end p{max-width:560px;margin:14px auto 0;color:var(--soft)}
 .tag{display:inline-block;margin-top:22px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;font:500 20px/1.3 "Cormorant Garamond",serif;color:var(--gold2)}
@@ -349,6 +353,7 @@ a{color:inherit}
   <div class="sign">With love, the Singh &amp; Prasad families<small>सिंह एवं प्रसाद परिवार</small></div>
 </div></section>
 
+</main>
 <div id="thanks" role="dialog" aria-modal="true" aria-labelledby="th-t" hidden><div class="tbox">
   <div class="tic">✓</div>
   <h3 id="th-t">Thank you!</h3>
@@ -426,7 +431,9 @@ a{color:inherit}
 
 
   try { history.scrollRestoration = 'manual'; } catch (_) {}
-  if (!location.hash) window.scrollTo(0, 0);
+  const deck = document.getElementById('deck');
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'r-send') return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  if (!location.hash) deck.scrollTo(0, 0);
   const cue = document.getElementById('cue');
   if (!matchMedia('(pointer:coarse)').matches) { document.getElementById('cue-t').textContent = 'Scroll to begin'; cue.querySelector('.ar').textContent = '↓'; }
   cue.addEventListener('click', () => { const n = document.getElementById('welcome').nextElementSibling; (n.matches('section') ? n : document.getElementById('invite')).scrollIntoView({ behavior: 'smooth' }); });
@@ -434,7 +441,6 @@ a{color:inherit}
   // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
   // every video's own sound sits very low underneath it.
   const WELCOME_VOL = 0.9, LOW_VOL = 0.035;
-  if (!(window.CSS && CSS.supports('height','100dvh'))) { const fit = () => document.documentElement.style.setProperty('--apph', innerHeight + 'px'); fit(); addEventListener('resize', fit); }
   let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
   const wvid = document.getElementById('wvid');
@@ -504,7 +510,7 @@ a{color:inherit}
   };
   let raf = 0;
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
-  addEventListener('scroll', schedule, { passive: true });
+  deck.addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { vids.forEach(v => v.pause()); bgm.pause(); stopSfx(); if (ctx) ctx.suspend().catch(() => {}); }
@@ -520,7 +526,7 @@ a{color:inherit}
   const openInvite = withSound => {
     soundOn = withSound; setBtn();
     if (withSound) unlock(); else for (const v of vids) { const p = v.play(); if (p) p.then(() => { if (v !== current) v.pause(); }).catch(() => {}); }
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    deck.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('gate').classList.add('gone');
     current = null; pick(); setLevel(0.3);
   };
