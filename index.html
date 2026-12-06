@@ -129,12 +129,14 @@ a{color:inherit}
 <!-- INVITE -->
 <style>
 #invite .shade{background:linear-gradient(0deg,rgba(29,10,14,.95) 0%,rgba(29,10,14,.75) 30%,rgba(29,10,14,0) 52%)}
-.card{position:absolute;left:0;right:0;bottom:0;padding:0 14px 74px;text-align:center}
-.invtext{padding:40px 16px 48px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 75%);scroll-snap-align:start}
-.cardin{max-width:600px;margin:0 auto;padding:22px 16px;border-radius:18px;border:1px solid rgba(226,189,114,.45);box-shadow:inset 0 0 0 5px rgba(226,189,114,.08)}
-.invtext .lead{font-size:14px;color:var(--soft)}
-.invtext .invite{font-size:15px}.invtext .invite .hi{display:block;font-size:14px;color:var(--soft)}
-@media(max-width:600px){.fams div{font-size:16px}.card .invite{font-size:14px}}
+.card{position:absolute;left:0;right:0;bottom:0;padding:0 16px 66px;text-align:center}
+
+
+.ishade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,6,9,.97) 0%,rgba(20,6,9,.93) 30%,rgba(20,6,9,.55) 40%,rgba(20,6,9,0) 48%),linear-gradient(180deg,rgba(20,6,9,.6) 0%,rgba(20,6,9,0) 12%)}
+.gtop{position:absolute;top:max(14px,2.2vh);left:0;right:0;text-align:center;font-size:19px;color:#ffe2a3;text-shadow:0 0 12px rgba(0,0,0,.9),0 1px 3px #000}
+.card{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.card .fams small{color:#ffd98a}
+@media(max-width:600px){.fams{gap:10px;margin:8px auto}.fams div{font-size:15.5px;line-height:1.25}.fams .hi{font-size:12px}.card .invite{font-size:14px}.card .invite .hi{font-size:13px}.card .lead{font-size:13px}}
 .card .lead{font-size:14px;color:var(--soft)}
 .fams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px auto 10px;max-width:520px}
 .fams div{font:500 18px/1.3 "Cormorant Garamond",serif}
@@ -142,7 +144,7 @@ a{color:inherit}
 .fams .hi{display:block;font-size:13px;color:var(--soft);margin-top:4px}
 .card .invite{font-size:15px}
 .card .invite .hi{display:block;font-size:14px;color:var(--soft)}
-@media(max-width:380px){.fams{grid-template-columns:1fr}}
+@media(max-height:700px){.fams div{font-size:13.5px}.fams .hi{font-size:11px}.card .invite{font-size:12.5px}.card .invite .hi{font-size:11.5px}.card .lead{font-size:12px}.card{padding-bottom:58px}}
 </style>
 <section class="scene" id="invite">
   <div class="glow" style="background-image:url(family.jpg)"></div>
@@ -151,17 +153,18 @@ a{color:inherit}
     <video src="family.mp4" poster="family.jpg" muted loop playsinline preload="none"></video>
     
     
-  </div>
-</section>
-<section class="invtext"><div class="cardin">
-      <div class="hi" style="font-size:16px;color:var(--gold2);margin-bottom:8px">॥ श्री गणेशाय नमः ॥</div>
+  <div class="ishade"></div>
+    <div class="gtop hi">॥ श्री गणेशाय नमः ॥</div>
+    <div class="card">
       <div class="lead">With the blessings of our elders<span class="hi"> · बड़ों के आशीर्वाद से</span></div>
       <div class="fams">
         <div><small>Bride's parents</small>Smt. Ranjana Kumari &amp; Shri Vinay Kumar Singh<span class="hi">श्रीमती रंजना कुमारी एवं श्री विनय कुमार सिंह</span></div>
         <div><small>Groom's parents</small>Smt. Sheela Prasad &amp; Shri Mithilesh Kumar Prasad<span class="hi">श्रीमती शीला प्रसाद एवं श्री मिथिलेश कुमार प्रसाद</span></div>
       </div>
       <div class="invite">cordially invite you and your family to celebrate the wedding of their children<span class="hi">अपने बच्चों के शुभ विवाह में आपको सपरिवार सादर आमंत्रित करते हैं</span></div>
-    </div></section>
+    </div>
+  </div>
+</section>
 
 <!-- DAY DIVIDER -->
 <style>
