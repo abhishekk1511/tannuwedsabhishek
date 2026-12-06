@@ -243,8 +243,11 @@ a{color:inherit}
 #rsvp h2{font-size:clamp(36px,8vw,48px);color:var(--gold2);text-align:center}
 #rsvp .sub{text-align:center;color:var(--soft);margin:6px 0 26px}
 .f{display:grid;gap:18px}
-.f .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:520px){.f .row{grid-template-columns:1fr}}
+.f .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f input[type=date],.f input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+.f input::-webkit-date-and-time-value{text-align:left;margin:0}
+.f>div,.more>div,.f .row>div{min-width:0}
+@media(max-width:520px){.f .row{grid-template-columns:minmax(0,1fr)}}
 .f label,.f .lg{display:block;font-weight:500;margin-bottom:6px}
 .f label .hi,.f .lg .hi{font-weight:400;font-size:13px;color:var(--soft);margin-left:6px}
 .f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid rgba(226,189,114,.45);border-radius:12px;background:rgba(251,243,228,.06);color:var(--ink);font:16px Jost,sans-serif;color-scheme:dark}
@@ -430,7 +433,7 @@ a{color:inherit}
   // Sound plan: videos stay muted; their sound plays through Web Audio (so iPhones never stop the song).
   // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
   // every video's own sound sits very low underneath it.
-  const WELCOME_VOL = 0.9, LOW_VOL = 0.06;
+  const WELCOME_VOL = 0.9, LOW_VOL = 0.025;
   let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
   const wvid = document.getElementById('wvid');
