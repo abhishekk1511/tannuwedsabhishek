@@ -129,7 +129,12 @@ a{color:inherit}
 <!-- INVITE -->
 <style>
 #invite .shade{background:linear-gradient(0deg,rgba(29,10,14,.95) 0%,rgba(29,10,14,.75) 30%,rgba(29,10,14,0) 52%)}
-.card{position:absolute;left:0;right:0;bottom:0;padding:0 22px 72px;text-align:center}
+.card{position:absolute;left:0;right:0;bottom:0;padding:0 14px 74px;text-align:center}
+.invtext{padding:40px 16px 48px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 75%);scroll-snap-align:start}
+.cardin{max-width:600px;margin:0 auto;padding:22px 16px;border-radius:18px;border:1px solid rgba(226,189,114,.45);box-shadow:inset 0 0 0 5px rgba(226,189,114,.08)}
+.invtext .lead{font-size:14px;color:var(--soft)}
+.invtext .invite{font-size:15px}.invtext .invite .hi{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.fams div{font-size:16px}.card .invite{font-size:14px}}
 .card .lead{font-size:14px;color:var(--soft)}
 .fams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px auto 10px;max-width:520px}
 .fams div{font:500 18px/1.3 "Cormorant Garamond",serif}
@@ -144,8 +149,11 @@ a{color:inherit}
   <div class="stage">
     <img src="family.jpg" alt="">
     <video src="family.mp4" poster="family.jpg" muted loop playsinline preload="none"></video>
-    <div class="shade"></div>
-    <div class="card">
+    
+    
+  </div>
+</section>
+<section class="invtext"><div class="cardin">
       <div class="hi" style="font-size:16px;color:var(--gold2);margin-bottom:8px">॥ श्री गणेशाय नमः ॥</div>
       <div class="lead">With the blessings of our elders<span class="hi"> · बड़ों के आशीर्वाद से</span></div>
       <div class="fams">
@@ -153,9 +161,7 @@ a{color:inherit}
         <div><small>Groom's parents</small>Smt. Sheela Prasad &amp; Shri Mithilesh Kumar Prasad<span class="hi">श्रीमती शीला प्रसाद एवं श्री मिथिलेश कुमार प्रसाद</span></div>
       </div>
       <div class="invite">cordially invite you and your family to celebrate the wedding of their children<span class="hi">अपने बच्चों के शुभ विवाह में आपको सपरिवार सादर आमंत्रित करते हैं</span></div>
-    </div>
-  </div>
-</section>
+    </div></section>
 
 <!-- DAY DIVIDER -->
 <style>
