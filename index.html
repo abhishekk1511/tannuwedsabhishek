@@ -210,7 +210,7 @@ a{color:inherit}
 <section class="scene ev" id="phere">
   <div class="glow" style="background-image:url(phere.jpg)"></div>
   <div class="stage">
-    <img src="phere.jpg" alt=""><video src="phere.mp4" poster="phere.jpg" muted loop playsinline preload="none"></video><div class="shade"></div>
+    <img src="phere.jpg" alt=""><video src="phere.mp4" poster="phere.jpg" muted data-once playsinline preload="none"></video><div class="shade"></div>
     <div class="label"><div class="kicker">Ceremony 5 · The wedding</div><h2>Phere<span class="hi">सात फेरे</span></h2>
       <div class="when"><b>10 Feb · 8:00 PM</b> · Hotel Pacific Inn, Rishikesh<span class="hi">10 फ़रवरी · रात 8 बजे</span></div></div>
   </div>
@@ -438,8 +438,8 @@ a{color:inherit}
       const d = Math.abs((r.top + r.bottom) / 2 - mid);
       if (d < bestD) { bestD = d; best = v; }
     }
-    if (best !== current) { for (const v of vids) if (v !== best) v.pause(); current = best; }
-    if (best && best.paused) start(best);
+    if (best !== current) { for (const v of vids) if (v !== best) v.pause(); if (best && best.ended) best.currentTime = 0; current = best; }
+    if (best && best.paused && !best.ended) start(best);
   };
   let raf = 0;
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
