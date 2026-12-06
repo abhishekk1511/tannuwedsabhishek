@@ -411,7 +411,7 @@ a{color:inherit}
     for (let i=3;i<d.length;i+=64){n++; if(d[i]===0) clear++;}
     if (clear/n > .45) reveal();
   };
-  const reveal = () => { if (done) return; done = true; box.classList.add('done'); document.getElementById('count').classList.remove('hide'); };
+  const reveal = () => { if (done) return; done = true; box.classList.add('done'); document.getElementById('count').classList.remove('hide'); document.dispatchEvent(new Event('datereveal')); };
   cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); scratch(e); });
   cv.addEventListener('pointermove', scratch);
   cv.addEventListener('pointerup', () => { drawing = false; check(); });
@@ -427,27 +427,50 @@ a{color:inherit}
   const cue = document.getElementById('cue');
   if (!matchMedia('(pointer:coarse)').matches) { document.getElementById('cue-t').textContent = 'Scroll to begin'; cue.querySelector('.ar').textContent = '↓'; }
   cue.addEventListener('click', () => { const n = document.getElementById('welcome').nextElementSibling; (n.matches('section') ? n : document.getElementById('invite')).scrollIntoView({ behavior: 'smooth' }); });
-  let soundOn = false, current = null;
-  const VIDEO_VOL = 0.2;   // video sounds play softly under the song
+  // Sound plan: videos stay muted; their sound plays through Web Audio (so iPhones never stop the song).
+  // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
+  // every video's own sound sits very low underneath it.
+  const WELCOME_VOL = 0.9, LOW_VOL = 0.06;
+  let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
+  const wvid = document.getElementById('wvid');
   const bgm = new Audio('song.mp3'); bgm.loop = true; bgm.preload = 'auto';
   const btn = document.getElementById('snd');
   const setBtn = () => { btn.textContent = soundOn ? '🔊' : '🔇'; btn.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on'); };
-  // Web Audio lets us lower the video volume on iPhones too (they ignore video.volume)
-  let ctx = null;
+  let ctx = null, gain = null, src = null, srcVid = null;
+  const bufs = new Map();
+  const sfxUrl = v => v.getAttribute('src').replace(/\.mp4$/, '-sfx.mp3');
+  const getBuf = v => {
+    if (!bufs.has(v)) bufs.set(v, fetch(sfxUrl(v)).then(r => r.arrayBuffer()).then(d => new Promise((ok, no) => ctx.decodeAudioData(d, ok, no))).catch(() => null));
+    return bufs.get(v);
+  };
+  const level = () => (!soundOn ? 0 : songOn ? LOW_VOL : WELCOME_VOL);
+  const setLevel = secs => { if (!gain) return; const t = ctx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(level(), t + secs); };
+  const stopSfx = () => { if (src) { try { src.stop(); } catch (_) {} src = null; srcVid = null; } };
+  const playSfx = v => {
+    if (!ctx || !v || srcVid === v) return;
+    stopSfx(); srcVid = v;
+    getBuf(v).then(buf => {
+      if (!buf || srcVid !== v || current !== v) return;
+      const s = ctx.createBufferSource(); s.buffer = buf; s.loop = !v.hasAttribute('data-once'); s.connect(gain);
+      s.start(0, (v.currentTime || 0) % buf.duration); src = s;
+    });
+  };
   const setupAudio = () => {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return; }
+    if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      for (const v of vids) { const g = ctx.createGain(); g.gain.value = VIDEO_VOL; ctx.createMediaElementSource(v).connect(g).connect(ctx.destination); }
-    } catch (_) { ctx = null; vids.forEach(v => { try { v.volume = VIDEO_VOL; } catch (_) {} }); }
+      gain = ctx.createGain(); gain.gain.value = level(); gain.connect(ctx.destination);
+      ctx.resume().catch(() => {});
+    } catch (_) { ctx = null; }
   };
-  const playSong = () => { if (soundOn) { const p = bgm.play(); if (p) p.catch(() => {}); } else bgm.pause(); };
-  const start = v => {
-    v.muted = !soundOn;
-    const p = v.play();
-    if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+  const startSong = () => {
+    if (songOn) return; songOn = true;
+    setLevel(2.5);
+    if (soundOn) { bgm.volume = 1; const p = bgm.play(); if (p) p.catch(() => {}); }
   };
+  document.addEventListener('datereveal', startSong);
+  const start = v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); };
   const pick = () => {
     const mid = innerHeight / 2; let best = null, bestD = Infinity;
     for (const v of vids) {
@@ -456,35 +479,44 @@ a{color:inherit}
       const d = Math.abs((r.top + r.bottom) / 2 - mid);
       if (d < bestD) { bestD = d; best = v; }
     }
-    if (best !== current) { for (const v of vids) if (v !== best) v.pause(); if (best && best.ended) best.currentTime = 0; current = best; }
+    if (best !== current) {
+      for (const v of vids) if (v !== best) v.pause();
+      if (best && best.ended) best.currentTime = 0;
+      current = best; stopSfx();
+      if (best && best !== wvid && document.getElementById('gate').classList.contains('gone')) startSong();
+    }
     if (best && best.paused && !best.ended) start(best);
+    if (best && soundOn && !best.ended) playSfx(best);
   };
   let raf = 0;
   const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { vids.forEach(v => v.pause()); bgm.pause(); }
-    else { schedule(); playSong(); }
+    if (document.hidden) { vids.forEach(v => v.pause()); bgm.pause(); stopSfx(); if (ctx) ctx.suspend().catch(() => {}); }
+    else { if (ctx) ctx.resume().catch(() => {}); if (soundOn && songOn) bgm.play().catch(() => {}); schedule(); }
   });
   setInterval(pick, 1500);
-  // Inside a user tap, touch every video once so phones allow sound later
-  const unlock = () => { setupAudio(); for (const v of vids) { v.muted = false; const p = v.play(); if (p) p.catch(() => {}); if (v !== current) v.pause(); } };
+  // Inside the tap: wake up audio so phones allow the song to start later without another tap
+  const unlock = () => {
+    setupAudio();
+    if (!songOn) { bgm.muted = true; const p = bgm.play(); if (p) p.then(() => { if (!songOn) { bgm.pause(); bgm.currentTime = 0; } bgm.muted = false; }).catch(() => { bgm.muted = false; }); }
+  };
   const openInvite = withSound => {
     soundOn = withSound; setBtn();
-    if (withSound) { unlock(); playSong(); }
+    if (withSound) unlock();
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('gate').classList.add('gone');
-    current = null; pick();
+    current = null; pick(); setLevel(0.3);
   };
   document.getElementById('open').addEventListener('click', () => openInvite(true));
   document.getElementById('quiet').addEventListener('click', () => openInvite(false));
   btn.addEventListener('click', () => {
     soundOn = !soundOn; setBtn();
-    if (soundOn) unlock();
-    playSong();
-    for (const v of vids) v.muted = !(soundOn && v === current);
-    if (current) start(current);
+    if (soundOn) { unlock(); if (songOn) bgm.play().catch(() => {}); }
+    else { bgm.pause(); }
+    setLevel(0.3);
+    if (soundOn && current) { srcVid = null; playSfx(current); }
   });
   pick();
 
