@@ -86,19 +86,9 @@ a{color:inherit}
 
 <!-- WELCOME -->
 <style>
-#welcome{background:radial-gradient(ellipse at 50% 35%,#5a1420 0%,var(--bg) 75%)}
-#welcome{height:auto;min-height:100svh}
-#welcome .stage{aspect-ratio:auto;width:100%;height:auto;min-height:100svh;padding:16px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:none}
-.wmedia video,.wmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wmedia{position:relative;width:min(100%,calc((100svh - 420px)*16/9));aspect-ratio:16/9;flex:none;overflow:hidden;border-radius:0 0 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
-@media(min-width:701px){.wmedia{border-radius:18px}}
-.wmedia{container-type:inline-size}
-.hero{padding:18px 20px 70px;text-align:center}
-.hero .script{font-size:clamp(26px,4.5vh,36px);color:var(--gold2)}
-.hero h1{font-size:clamp(46px,9vh,84px);color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.6);margin:2px 0 4px}
-.hero h1 .amp{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:.8em;padding:0 .1em}
-.hero .hiname{font-size:20px;color:var(--soft)}
-.dates{margin-top:10px;font-size:17px;letter-spacing:.02em}
+#welcome .shade{background:linear-gradient(0deg,rgba(29,10,14,.92) 0%,rgba(29,10,14,.6) 18%,rgba(29,10,14,0) 34%)}
+.hero{position:absolute;left:0;right:0;bottom:0;padding:0 18px max(20px,3vh);text-align:center}
+.hero .hiname{font-size:18px;color:var(--gold2);text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .count{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .count div{min-width:64px;padding:8px 6px;border:1px solid rgba(226,189,114,.55);border-radius:12px;background:rgba(29,10,14,.6);backdrop-filter:blur(4px)}
 .count b{display:block;font:600 28px/1 "Cormorant Garamond",serif;color:var(--gold2)}
@@ -110,20 +100,21 @@ a{color:inherit}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
 .scr.done canvas{opacity:0;pointer-events:none}
 .count{transition:opacity .8s,transform .8s}
-.count.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+.count{max-height:120px}
+.count.hide{opacity:0;transform:translateY(8px);pointer-events:none;max-height:0;margin-top:0;overflow:hidden}
 .cue{margin-top:14px;font-size:13px;color:var(--soft);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 </style>
 <section class="scene" id="welcome">
+  <div class="glow" style="background-image:url(welcome.jpg)"></div>
   <div class="stage">
-    <div class="wmedia"><img src="welcome.jpg" alt=""><video id="wvid" src="welcome.mp4" poster="welcome.jpg" muted loop playsinline preload="auto" autoplay></video></div>
+    <img src="welcome.jpg" alt=""><video id="wvid" src="welcome.mp4" poster="welcome.jpg" muted loop playsinline preload="auto" autoplay></video>
+    <div class="shade"></div>
     <div class="hero">
-      <div class="script">With the Ganga as our witness</div>
-      <h1>Tannu <span class="amp">&</span> Abhishek</h1>
-      <div class="hiname hi">तन्नू संग अभिषेक</div>
+      <div class="hiname hi">तन्नू संग अभिषेक · शुभ विवाह</div>
       <div class="scr" id="scr">
         <div class="rv"><b>10 February 2027</b><span>Wednesday · Rishikesh · <span class="hi">10 फ़रवरी 2027</span></span></div>
-        <canvas id="scrc" aria-label="Scratch to reveal the wedding dates"></canvas>
+        <canvas id="scrc" aria-label="Scratch to reveal the wedding date"></canvas>
       </div>
       <div class="count hide" id="count" aria-label="Countdown to the wedding">
         <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>minutes</span></div><div><b id="cd-s">–</b><span>seconds</span></div>
