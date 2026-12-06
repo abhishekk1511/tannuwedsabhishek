@@ -36,7 +36,7 @@ a{color:inherit}
 <body>
 
 <style>
-.scene{position:relative;height:100svh;min-height:560px;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center;background:#120609}
+.scene{position:relative;height:100vh;height:var(--apph,100dvh);min-height:560px;overflow:hidden;scroll-snap-align:start;display:grid;place-items:center;background:#120609}
 .glow{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.1)}
 .stage{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.6)}
 @media(max-width:700px){.stage{width:100%;aspect-ratio:auto}}
@@ -171,7 +171,7 @@ a{color:inherit}
 
 <!-- DAY DIVIDER -->
 <style>
-.day{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
+.day{min-height:100vh;min-height:var(--apph,100dvh);display:grid;place-items:center;text-align:center;padding:48px 20px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#4a1019 0%,var(--bg) 70%)}
 .day .n{font:600 clamp(64px,14vw,110px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .day h3{font-size:30px;margin-top:4px}
 .day p{margin:6px 0 0;color:var(--soft)}
@@ -324,7 +324,7 @@ a{color:inherit}
 
 <!-- CLOSING -->
 <style>
-#end{min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 22px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 30%,#5a1420 0%,var(--bg) 70%)}
+#end{min-height:100vh;min-height:var(--apph,100dvh);display:grid;place-items:center;text-align:center;padding:60px 22px;scroll-snap-align:start;background:radial-gradient(ellipse at 50% 30%,#5a1420 0%,var(--bg) 70%)}
 #end .script{font-size:clamp(40px,8vw,60px);color:var(--gold2);line-height:1.1}
 #end p{max-width:560px;margin:14px auto 0;color:var(--soft)}
 .tag{display:inline-block;margin-top:22px;padding:8px 18px;border:1px solid var(--gold);border-radius:999px;font:500 20px/1.3 "Cormorant Garamond",serif;color:var(--gold2)}
@@ -434,6 +434,7 @@ a{color:inherit}
   // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
   // every video's own sound sits very low underneath it.
   const WELCOME_VOL = 0.9, LOW_VOL = 0.035;
+  if (!(window.CSS && CSS.supports('height','100dvh'))) { const fit = () => document.documentElement.style.setProperty('--apph', innerHeight + 'px'); fit(); addEventListener('resize', fit); }
   let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
   const wvid = document.getElementById('wvid');
