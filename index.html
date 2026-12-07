@@ -440,7 +440,7 @@ a{color:inherit}
   // Sound plan: videos stay muted; their sound plays through Web Audio (so iPhones never stop the song).
   // Welcome: the welcome video's music. After the date is scratched (or the guest moves on): the song starts and
   // every video's own sound sits very low underneath it.
-  const WELCOME_VOL = 0.9, LOW_VOL = 0.035;
+  const WELCOME_VOL = 0.9, LOW_VOL = 0.045;
   let soundOn = false, current = null, songOn = false;
   const vids = [...document.querySelectorAll('video')];
   const wvid = document.getElementById('wvid');
