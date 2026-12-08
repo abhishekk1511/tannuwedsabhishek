@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tannu & Abhishek</title>
-<meta name="description" content="You are invited to the wedding celebrations of Tannu & Abhishek · 10 February 2027 · Rishikesh">
-<meta property="og:title" content="Tannu & Abhishek · Wedding Invitation">
-<meta property="og:description" content="Haldi · Mehndi · Sangeet · Ganga Aarti · Jaimala · Phere · Hotel Pacific Inn, Rishikesh. Tap to open your invitation 💛">
+<meta name="description" content="With joy, we cordially invite you and your family to the wedding of Tannu & Abhishek · 10 Feb 2027, Rishikesh. आपको सपरिवार सादर आमंत्रित करते हैं 🙏">
+<meta property="og:title" content="शुभ विवाह · Tannu weds Abhishek 💛">
+<meta property="og:description" content="With joy, we cordially invite you and your family to the wedding of Tannu & Abhishek · 10 Feb 2027, Rishikesh. आपको सपरिवार सादर आमंत्रित करते हैं 🙏">
 <meta property="og:image" content="https://tannuwedsabhishek.com/share-v4.jpg">
 <meta property="og:url" content="https://tannuwedsabhishek.com/">
 <meta property="og:type" content="website">
@@ -296,8 +296,8 @@ a{color:inherit}
 .f select option{background:#2a0b11}
 .f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--gold);border-color:transparent}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills label{margin:0;font-weight:400}
-.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{position:relative;margin:0;font-weight:400}
+.pills input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .pills span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid rgba(226,189,114,.45);border-radius:999px;cursor:pointer;user-select:none}
 .pills input:checked+span{background:var(--gold);color:#2a0d12;border-color:var(--gold)}
 .pills input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
@@ -467,6 +467,7 @@ a{color:inherit}
 
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   const deck = document.getElementById('deck');
+  addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'r-send') return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   if (!location.hash) deck.scrollTo(0, 0);
   const cue = document.getElementById('cue');
