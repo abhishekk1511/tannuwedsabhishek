@@ -34,6 +34,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-u
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.anim #deck>section:not(#welcome):not(#rsvp)>*{opacity:0;transition:opacity .8s ease}
+.anim #deck>section.in:not(#welcome):not(#rsvp)>*{opacity:1}
 html:not(.fonts-ready) #gate>div,html:not(.fonts-ready) #welcome .hero{opacity:0}
 #gate>div,#welcome .hero{transition:opacity .5s ease}
 </style>
@@ -475,6 +477,11 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   const deck = document.getElementById('deck');
   addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    const io2 = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('in', e.isIntersecting); }, { root: deck, threshold: 0.45 });
+    document.querySelectorAll('#deck > section').forEach(sec => io2.observe(sec));
+  }
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.id === 'r-send') return; const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   if (!location.hash) deck.scrollTo(0, 0);
   const cue = document.getElementById('cue');
