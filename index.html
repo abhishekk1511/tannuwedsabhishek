@@ -34,7 +34,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-u
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html:not(.fonts-ready) #gate>div,html:not(.fonts-ready) #welcome .hero{opacity:0}
+#gate>div,#welcome .hero{transition:opacity .5s ease}
 </style>
+<script>
+(function(){var d=document.documentElement,done=function(){d.classList.add('fonts-ready')};
+setTimeout(done,2500);
+try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi"','600 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','400 16px Jost'].map(function(f){return document.fonts.load(f)})).then(function(){return document.fonts.ready}).then(done,done)}catch(e){done()}})();
+</script>
 </head>
 <body>
 
