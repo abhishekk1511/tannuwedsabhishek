@@ -492,15 +492,20 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
       const dwell = pages[i].classList.contains('day') ? 5000 : 10000;
       timer = setTimeout(() => {
         if (Date.now() < holdUntil || document.hidden || !document.getElementById('thanks').hidden) return next();
-        if (curIdx() === i) pages[i + 1].scrollIntoView({ behavior: 'smooth' });
-        setTimeout(next, 1200);
+        if (curIdx() === i) {
+          const top = pages[i + 1].offsetTop - deck.offsetTop;
+          try { deck.scrollTo({ top, behavior: 'smooth' }); } catch (_) { deck.scrollTop = top; }
+          setTimeout(() => { if (curIdx() === i) { deck.style.scrollSnapType = 'none'; deck.scrollTop = top; requestAnimationFrame(() => { deck.style.scrollSnapType = ''; }); } }, 1000);
+        }
+        setTimeout(next, 1400);
       }, wait + dwell);
     };
-    const hold = () => { if (!started) return; holdUntil = Date.now() + 15000; next(); };
+    const hold = e => { if (!started || (e && e.target && e.target.closest && e.target.closest('#scr, #snd'))) return; holdUntil = Date.now() + 15000; next(); };
     ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(ev => deck.addEventListener(ev, hold, { passive: true }));
     const begin = () => { if (started) return; started = true; next(); };
     document.getElementById('open').addEventListener('click', begin);
     document.getElementById('quiet').addEventListener('click', begin);
+    document.addEventListener('datereveal', () => { if (started) { holdUntil = 0; next(); } });
   }
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
