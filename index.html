@@ -479,7 +479,7 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
   const deck = document.getElementById('deck');
   addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
   // Auto-advance: a steady 0.5 s ticker (self-healing). A page moves on once it has been on screen for its
-  // dwell time (10 s, date pages 5 s, play-once videos until they end) with no touch, scroll or key for that long.
+  // dwell time (8 s, date pages and closing 5 s, play-once videos until they end) with no touch, scroll or key for that long.
   {
     const pages = [...document.querySelectorAll('#deck > section')];
     const stopAt = pages.indexOf(document.getElementById('rsvp'));
@@ -487,7 +487,7 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
     const curIdx = () => { const y = deck.scrollTop + deck.clientHeight / 2; let i = 0; pages.forEach((pg, k) => { if (pg.offsetTop - deck.offsetTop <= y) i = k; }); return i; };
     const dwellOf = i => {
       const ov = pages[i].querySelector('video[data-once]');
-      let d = pages[i].classList.contains('day') ? 5000 : 10000;
+      let d = (pages[i].classList.contains('day') || pages[i].id === 'farewell') ? 5000 : 8000;
       if (ov && ov.duration && !ov.ended) d = Math.max(d, (ov.duration - (ov.currentTime || 0)) * 1000 + 1500);
       return d;
     };
@@ -508,7 +508,7 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
     const begin = () => { if (started) return; started = true; cur = -1; quietSince = 0; };
     document.getElementById('open').addEventListener('click', begin);
     document.getElementById('quiet').addEventListener('click', begin);
-    document.addEventListener('datereveal', () => { since = Date.now() - 6000; quietSince = 0; });
+    document.addEventListener('datereveal', () => { since = Date.now() - 4000; quietSince = 0; });
   }
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
