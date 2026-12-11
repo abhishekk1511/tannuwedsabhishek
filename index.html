@@ -255,7 +255,7 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
 
 <section class="scene ev" id="jaimala">
   <div class="glow" style="background-image:url(jaimala.jpg)"></div>
-  <div class="stage"><img src="jaimala.jpg" alt=""><video src="jaimala.mp4" poster="jaimala.jpg" muted loop playsinline preload="none"></video><div class="shade"></div>
+  <div class="stage"><img src="jaimala.jpg" alt=""><video src="jaimala.mp4" poster="jaimala.jpg" muted data-once playsinline preload="none"></video><div class="shade"></div>
     <div class="label"><div class="kicker">Ceremony 5</div><h2>Jaimala<span class="hi">जयमाला</span></h2>
       <div class="when"><b>10 Feb · 5:00 PM</b> · Hotel Pacific Inn, Rishikesh<span class="hi">10 फ़रवरी · शाम 5 बजे</span></div></div></div>
 </section>
@@ -489,7 +489,9 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
       const i = curIdx();
       if (i >= stopAt) return;
       const wait = Math.max(0, holdUntil - Date.now());
-      const dwell = pages[i].classList.contains('day') ? 5000 : 10000;
+      const ov = pages[i].querySelector('video[data-once]');
+      let dwell = pages[i].classList.contains('day') ? 5000 : 10000;
+      if (ov && ov.duration) dwell = Math.max(dwell, (ov.duration - (ov.currentTime || 0)) * 1000 + 2000);
       timer = setTimeout(() => {
         if (Date.now() < holdUntil || document.hidden || !document.getElementById('thanks').hidden) return next();
         if (curIdx() === i) {
