@@ -478,6 +478,30 @@ try{Promise.all(['600 50px "Cinzel Decorative"','400 18px "Tiro Devanagari Hindi
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   const deck = document.getElementById('deck');
   addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
+  // Auto-advance: one page every 10 s (date pages 5 s) until the RSVP page; any touch, scroll or key pauses it for 15 s
+  {
+    const pages = [...document.querySelectorAll('#deck > section')];
+    const stopAt = pages.indexOf(document.getElementById('rsvp'));
+    let timer = 0, holdUntil = 0, started = false;
+    const curIdx = () => { const y = deck.scrollTop + deck.clientHeight / 2; let i = 0; pages.forEach((pg, k) => { if (pg.offsetTop <= y) i = k; }); return i; };
+    const next = () => {
+      clearTimeout(timer);
+      const i = curIdx();
+      if (i >= stopAt) return;
+      const wait = Math.max(0, holdUntil - Date.now());
+      const dwell = pages[i].classList.contains('day') ? 5000 : 10000;
+      timer = setTimeout(() => {
+        if (Date.now() < holdUntil || document.hidden || !document.getElementById('thanks').hidden) return next();
+        if (curIdx() === i) pages[i + 1].scrollIntoView({ behavior: 'smooth' });
+        setTimeout(next, 1200);
+      }, wait + dwell);
+    };
+    const hold = () => { if (!started) return; holdUntil = Date.now() + 15000; next(); };
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(ev => deck.addEventListener(ev, hold, { passive: true }));
+    const begin = () => { if (started) return; started = true; next(); };
+    document.getElementById('open').addEventListener('click', begin);
+    document.getElementById('quiet').addEventListener('click', begin);
+  }
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
     const io2 = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('in', e.isIntersecting); }, { root: deck, threshold: 0.45 });
