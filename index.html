@@ -353,7 +353,7 @@ html.opened .hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 <!-- RSVP -->
 <style>
-#rsvp{padding:64px 18px 72px;background:linear-gradient(180deg,#2a0b11,#1d0a0e 60%);scroll-snap-align:start}
+#rsvp{height:100%;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto;padding:48px 18px calc(110px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#2a0b11,#1d0a0e 60%);scroll-snap-align:start}
 #rsvp .in{max-width:560px;margin:0 auto}
 #rsvp h2{font-size:clamp(36px,8vw,48px);color:var(--gold2);text-align:center}
 #rsvp .sub{text-align:center;color:var(--soft);margin:6px 0 26px}
@@ -755,7 +755,7 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
     const p = [];
     if (!d.name) p.push(['r-name','your name']);
     if (!d.side) p.push(['r-side','whose guest you are']);
-    if (!/^\+?[0-9 ]{10,15}$/.test(d.phone)) p.push(['r-phone','a valid phone number']);
+    { const dg = d.phone.replace(/\D/g, ''); if (dg.length < 10 || dg.length > 13) p.push(['r-phone','a valid 10-digit phone number']); }
     if (!d.attending) p.push(['r-att','whether you will attend']);
     return p;
   };
@@ -782,6 +782,7 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
     if (!ENDPOINT || p.length) {
       err.textContent = ENDPOINT ? 'Please add ' + p.map(x => x[1]).join(', ') + '.' : 'RSVP opens soon.';
       p.forEach(([id]) => document.getElementById(id).classList.add('bad'));
+      if (p.length) { const f = document.getElementById(p[0][0]); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (f.focus) setTimeout(() => f.focus({ preventScroll: true }), 400); }
       return;
     }
     err.textContent = ''; send.textContent = 'Sending…'; send.setAttribute('aria-disabled', 'true');
