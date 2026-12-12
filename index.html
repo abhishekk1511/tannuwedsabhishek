@@ -491,7 +491,9 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
 #tabs .rs{width:auto;height:auto;padding:3px 9px;margin-left:4px;font:500 11px/1.2 Jost,sans-serif;letter-spacing:.04em;color:#2a0d12;background:var(--gold);border-radius:999px}
 #tabs .rs.on{width:auto;background:var(--gold2);box-shadow:0 0 0 2px rgba(246,220,160,.35)}
 #tabs button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-@media(max-width:400px){#tabs{left:12px;transform:none;gap:5px;padding:6px 8px;bottom:max(20px,env(safe-area-inset-bottom))}#tabs button{width:6px;height:6px}#tabs button.on{width:16px}}
+@media(max-width:400px){#tabs{gap:5px;padding:6px 8px;bottom:max(18px,env(safe-area-inset-bottom))}#tabs button{width:6px;height:6px}#tabs button.on{width:16px}}
+#tabs #snd{position:relative;right:auto;bottom:auto;width:30px;height:30px;margin-left:4px;font-size:14px;line-height:1;display:grid;place-items:center;border-radius:50%;background:rgba(29,10,14,.6);backdrop-filter:none}
+@media(max-width:400px){#tabs #snd{width:28px;height:28px;font-size:13px}}
 </style>
 <nav id="tabs" aria-label="Pages"></nav>
 <!-- SOUND BUTTON -->
@@ -577,6 +579,7 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
       k = Math.min(k, rsvpI);
       btns.forEach((b, j) => { b.classList.toggle('on', j === k); if (j === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     };
+    nav.appendChild(document.getElementById('snd'));
     deck.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
     const show = () => { document.documentElement.classList.add('opened'); mark(); };
     document.getElementById('open').addEventListener('click', show);
