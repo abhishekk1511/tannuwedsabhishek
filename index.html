@@ -223,8 +223,6 @@ html.opened .hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .day p{margin:6px 0 0;color:var(--soft)}
 .day .orn{width:140px;height:14px;margin:14px auto 0;color:var(--gold)}
 </style>
-<section class="day"><div><div class="n">9</div><h3>February 2027 · Tuesday</h3><p class="hi">9 फ़रवरी, मंगलवार</p><p>Hotel Pacific Inn, Rishikesh</p><svg class="orn" viewBox="0 0 140 14" fill="none" stroke="currentColor"><path d="M0 7h56M84 7h56"/><path d="M70 1l6 6-6 6-6-6z" fill="currentColor"/></svg></div></section>
-
 <section class="scene ev" id="haldi">
   <div class="glow" style="background-image:url(haldi.jpg)"></div>
   <div class="stage"><img src="haldi.jpg" alt=""><video src="haldi.mp4" poster="haldi.jpg" muted loop playsinline preload="none"></video><div class="shade"></div>
@@ -245,8 +243,6 @@ html.opened .hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <div class="label"><div class="kicker">Ceremony 3</div><h2>Sangeet Night<span class="hi">संगीत संध्या</span></h2>
       <div class="when"><b>9 Feb · 7:00 PM</b> · Hotel Pacific Inn, Rishikesh<span class="hi">9 फ़रवरी · शाम 7 बजे</span></div></div></div>
 </section>
-
-<section class="day"><div><div class="n">10</div><h3>February 2027 · Wednesday</h3><p class="hi">10 फ़रवरी, बुधवार</p><p>Hotel Pacific Inn, Rishikesh</p><svg class="orn" viewBox="0 0 140 14" fill="none" stroke="currentColor"><path d="M0 7h56M84 7h56"/><path d="M70 1l6 6-6 6-6-6z" fill="currentColor"/></svg></div></section>
 
 <section class="scene ev" id="aarti">
   <div class="glow" style="background-image:url(aarti.jpg)"></div>
@@ -274,8 +270,6 @@ html.opened .hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 
 
-<section class="day"><div><div class="n">11</div><h3>February 2027 · Thursday</h3><p class="hi">11 फ़रवरी, गुरुवार</p><p>Hotel Pacific Inn, Rishikesh</p><svg class="orn" viewBox="0 0 140 14" fill="none" stroke="currentColor"><path d="M0 7h56M84 7h56"/><path d="M70 1l6 6-6 6-6-6z" fill="currentColor"/></svg></div></section>
-
 <section class="scene ev" id="vidai">
   <div class="glow" style="background-image:url(vidai.jpg)"></div>
   <div class="stage"><img src="vidai.jpg" alt=""><video src="vidai.mp4" poster="vidai.jpg" muted loop playsinline preload="none"></video><div class="shade"></div>
@@ -288,6 +282,74 @@ html.opened .hero{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   <div class="stage"><img class="kb" src="closing.jpg" alt=""><div class="shade"></div>
     <div class="label"><div class="kicker">Until we meet</div><h2>Your presence is our blessing<span class="hi">आपकी उपस्थिति ही हमारा आशीर्वाद है</span></h2></div></div>
 </section>
+
+<!-- SUMMARY -->
+<style>
+#summary{height:100%;box-sizing:border-box;display:grid;place-items:center;padding:24px 16px calc(84px + env(safe-area-inset-bottom));scroll-snap-align:start;background:radial-gradient(ellipse at 50% 0%,#5a1420 0%,var(--bg) 72%);text-align:center;overflow-y:auto}
+#summary .in{width:100%;max-width:480px}
+#summary .sgicon{display:block;width:64px;height:auto;margin:0 auto 4px;filter:drop-shadow(0 0 10px rgba(246,220,160,.35))}
+#summary .gm{font-size:15px;color:var(--gold2)}
+#summary h2{font-size:clamp(28px,7vw,36px);color:var(--gold2);margin:6px 0 2px}
+#summary .sub{font-size:14px;color:var(--soft)}
+.sched{margin:14px auto 0;border:1px solid rgba(226,189,114,.45);border-radius:16px;overflow:hidden;background:rgba(29,10,14,.45)}
+.sd{padding:9px 14px 6px;text-align:left}
+.sd+.sd{border-top:1px solid rgba(226,189,114,.28)}
+.sd h3{font:600 17px/1.2 "Cormorant Garamond",serif;color:var(--gold2);margin:0 0 3px}
+.sd h3 .hi{font:400 12px "Tiro Devanagari Hindi",serif;color:var(--soft);margin-left:6px}
+.se{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14.5px}
+.se b{font-weight:500}.se i{font-style:normal}
+.se span{white-space:nowrap;color:var(--gold2);font-variant-numeric:lining-nums}
+.se .hi{color:var(--soft);font-size:12.5px;margin-left:4px}
+#summary .ven{margin-top:12px;font-size:13.5px;color:var(--soft)}
+#summary .ven b{color:var(--gold2);font-weight:500}
+@media(max-height:700px){#summary .sgicon{width:50px}#summary h2{font-size:26px}.se{font-size:13.5px;padding:2px 0}.sd{padding:7px 12px 4px}}
+@media(max-height:620px),(max-width:340px){#summary{padding-top:14px}#summary .sgicon{width:40px;margin-bottom:0}#summary .gm{font-size:13px}#summary h2{font-size:22px;margin:2px 0 0}#summary .sub{font-size:12px}.sched{margin-top:8px}.sd{padding:5px 10px 3px}.sd h3{font-size:15px;margin-bottom:1px}.sd h3 .hi{font-size:11px}.se{font-size:13px;padding:1px 0}.se .hi{font-size:11px}#summary .ven{margin-top:6px;font-size:12px}}
+</style>
+<section id="summary"><div class="in">
+  <svg class="sgicon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" fill="none" stroke="#f6dca0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M42 34 L46 16 L53 24 L60 8 L67 24 L74 16 L78 34 Z" fill="#e2bd72" stroke="#e2bd72"/>
+  <circle cx="60" cy="6" r="2.6" fill="#f6dca0" stroke="none"/>
+  <path d="M40 36 H80" stroke-width="3"/>
+  
+  <path d="M42 42 C26 30 8 38 10 58 C12 76 26 82 38 72"/>
+  <path d="M78 42 C94 30 112 38 110 58 C108 76 94 82 82 72"/>
+  <path d="M38 50 C28 46 20 52 22 60" stroke-width="1.8" opacity=".7"/>
+  <path d="M82 50 C92 46 100 52 98 60" stroke-width="1.8" opacity=".7"/>
+  
+  <path d="M40 38 C38 52 40 66 48 74 M80 38 C82 52 80 66 72 74"/>
+  
+  <path d="M54 42 C56 46 64 46 66 42" stroke="#e2bd72"/>
+  <path d="M60 44 V52" stroke="#ff9d6e" stroke-width="2.4"/>
+  
+  <path d="M48 56 C51 53 55 53 57 56" />
+  <path d="M63 56 C65 53 69 53 72 56" />
+  
+  <path d="M53 62 C52 80 54 96 62 104 C70 112 82 108 82 98 C82 92 76 90 72 94"/>
+  <path d="M67 62 C68 76 68 86 72 94"/>
+  
+  <path d="M48 74 C46 80 44 84 40 86" stroke-width="2.2"/>
+  
+  <path d="M36 120 C44 110 52 112 60 120 C68 112 76 110 84 120" stroke="#e2bd72"/>
+  <path d="M30 124 H90" stroke="#e2bd72" stroke-width="2"/>
+</svg>
+  <div class="gm hi">॥ श्री गणेशाय नमः ॥</div>
+  <h2>Wedding Celebrations</h2>
+  <div class="sub hi">शुभ कार्यक्रम</div>
+  <div class="sched">
+    <div class="sd"><h3>Tuesday, 9 February<span class="hi">मंगलवार, 9 फ़रवरी</span></h3>
+      <div class="se"><b>Haldi<i class="hi">हल्दी</i></b><span>10:00 AM</span></div>
+      <div class="se"><b>Mehndi<i class="hi">मेहंदी</i></b><span>4:00 PM</span></div>
+      <div class="se"><b>Sangeet<i class="hi">संगीत</i></b><span>7:00 PM</span></div></div>
+    <div class="sd"><h3>Wednesday, 10 February<span class="hi">बुधवार, 10 फ़रवरी</span></h3>
+      <div class="se"><b>Ganga Aarti<i class="hi">गंगा आरती</i></b><span>4:30 PM</span></div>
+      <div class="se"><b>Jaimala<i class="hi">जयमाला</i></b><span>5:00 PM</span></div>
+      <div class="se"><b>Phere<i class="hi">फेरे</i></b><span>8:00 PM</span></div></div>
+    <div class="sd"><h3>Thursday, 11 February<span class="hi">गुरुवार, 11 फ़रवरी</span></h3>
+      <div class="se"><b>Vidai<i class="hi">विदाई</i></b><span>11:00 AM</span></div></div>
+  </div>
+  <div class="ven">All ceremonies at <b>Hotel Pacific Inn, Rishikesh</b><br><span class="hi">सभी कार्यक्रम होटल पैसिफ़िक इन, ऋषिकेश में</span></div>
+</div></section>
 
 <!-- RSVP -->
 <style>
@@ -500,7 +562,7 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
     const all = [...document.querySelectorAll('#deck > section')];
     const rsvpI = all.indexOf(document.getElementById('rsvp'));
     const list = all.slice(0, rsvpI + 1);
-    const names = { welcome: 'Welcome', invite: 'Invitation', haldi: 'Haldi', mehndi: 'Mehndi', sangeet: 'Sangeet', aarti: 'Ganga Aarti', jaimala: 'Jaimala', phere: 'Phere', vidai: 'Vidai', farewell: 'Closing', rsvp: 'RSVP' };
+    const names = { welcome: 'Welcome', invite: 'Invitation', haldi: 'Haldi', mehndi: 'Mehndi', sangeet: 'Sangeet', aarti: 'Ganga Aarti', jaimala: 'Jaimala', phere: 'Phere', vidai: 'Vidai', farewell: 'Closing', summary: 'Schedule', rsvp: 'RSVP' };
     const btns = list.map((pg, k) => {
       const b = document.createElement('button'); b.type = 'button';
       const label = names[pg.id] || ((pg.querySelector('.n') || {}).textContent ? pg.querySelector('.n').textContent + ' February' : 'Page ' + (k + 1));
@@ -530,7 +592,7 @@ html:not(.opened) #tabs{opacity:0;pointer-events:none}
     const curIdx = () => { const y = deck.scrollTop + deck.clientHeight / 2; let i = 0; pages.forEach((pg, k) => { if (pg.offsetTop - deck.offsetTop <= y) i = k; }); return i; };
     const dwellOf = i => {
       const ov = pages[i].querySelector('video[data-once]');
-      let d = (pages[i].classList.contains('day') || pages[i].id === 'farewell') ? 5000 : 8000;
+      let d = pages[i].id === 'farewell' ? 5000 : pages[i].id === 'summary' ? 10000 : 8000;
       if (ov) {
         // play-once video: wait until it has ended, then 1.5 s more (give up after 40 s if it never plays)
         if (!ov.ended) return (Date.now() - since > 40000) ? d : Infinity;
